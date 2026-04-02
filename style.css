@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    /* Soft, dreamy blush pink to warm peach gradient */
+    background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+    color: #222;
+    min-height: 100dvh; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; 
+    overscroll-behavior-y: none; 
+}
+
+/* Background aesthetic shapes */
+.bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+}
+
+/* Soft white glow */
+.circle-1 {
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.6);
+    top: -50px;
+    left: -50px;
+}
+
+/* Gentle pastel pink glow */
+.circle-2 {
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 182, 193, 0.5); 
+    bottom: -100px;
+    right: -100px;
+}
+
+/* Scrollable Container */
+.carousel-container {
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Native CSS Scroll Snap Track */
+.carousel-track {
+    display: flex;
+    gap: 30px;
+    /* Center the first and last cards on desktop */
+    padding: 0 calc(50vw - 160px); 
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    /* Smooth scrolling for iOS */
+    -webkit-overflow-scrolling: touch; 
+    scrollbar-width: none; 
+    -ms-overflow-style: none;
+}
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Individual Cards (Desktop Base) */
+.carousel-card {
+    flex: 0 0 auto;
+    width: 320px;
+    height: 500px;
+    scroll-snap-align: center;
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #000;
+}
+
+.carousel-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4);
+}
+
+.card-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+}
+
+.carousel-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: opacity 0.3s ease;
+}
+
+.carousel-card:hover img {
+    opacity: 1;
+}
+
+/* Glassmorphism Content Overlay */
+.card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 70%, rgba(0,0,0,0) 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.num {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    opacity: 0.9;
+    margin-bottom: -15px;
+    font-weight: 700;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+/* Logo */
+.logo {
+    position: fixed;
+    z-index: 10;
+    top: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    text-decoration: none;
+    font-size: 22px;
+}
+
+/* --- THE FIX: HIGHLY TUNED MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .carousel-track {
+        /* Remove massive side padding, just use small gaps */
+        padding: 0 20px; 
+        gap: 15px;
+        /* Center elements vertically */
+        align-items: center; 
+    }
+    
+    .carousel-card {
+        /* Card takes up almost the full screen width */
+        flex: 0 0 calc(100vw - 40px); 
+        /* Taller cards for mobile view */
+        height: 75dvh; 
+        scroll-snap-align: center;
+        border-radius: 20px;
+    }
+
+    .num {
+        font-size: 48px;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+
+    /* Hide the logo on very small screens to keep it clean, or scale it down */
+    .logo {
+        top: 15px;
+        right: 15px;
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+}
+/* --- Swipe Indicator Animation --- */
+.swipe-indicator {
+    position: absolute;
+    right: 20px;
+    bottom: 30px; /* Aligns nicely with the bottom content */
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: white;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    animation: swipePulse 2s infinite ease-in-out;
+    pointer-events: none; /* Allows her to click the image underneath */
+    transition: opacity 0.5s ease;
+}
+
+.swipe-indicator svg {
+    width: 16px;
+    height: 16px;
+}
+
+@keyframes swipePulse {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(8px); }
+}
+
+/* Class added by JavaScript to hide it when she scrolls */
+.swipe-indicator.hidden {
+    opacity: 0;
+}
